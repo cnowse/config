@@ -10,9 +10,9 @@ const foreignNameservers = [
 ];
 // Imm DNS
 const immNameservers = [
-  "https://kfzzxcx.com:44443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f",
-  "https://destitute2725.com:44443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f",
-  "https://prolonged3729.com:443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f"
+  "https://kfzzxcx.com:44443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f#DIRECT",
+  "https://destitute2725.com:44443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f#DIRECT",
+  "https://prolonged3729.com:443/dns-query/e9bfeb2b-25b0-4f3e-a7b9-35491622163f#DIRECT"
 ];
 // DNS配置
 const dnsConfig = {
@@ -38,7 +38,7 @@ const dnsConfig = {
   ],
   "default-nameserver": ["223.5.5.5", "119.29.29.29", "1.1.1.1", "8.8.8.8"],
   "nameserver": [...domesticNameservers, ...foreignNameservers],
-  "proxy-server-nameserver": [...domesticNameservers, ...foreignNameservers],
+//   "proxy-server-nameserver": [...domesticNameservers, ...foreignNameservers],
   "nameserver-policy": {
     "87314b1.xtxnxk.sbs": immNameservers,
     "504a84f.ferqwo.sbs": immNameservers,
