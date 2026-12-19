@@ -1,3 +1,8 @@
+const hostsConfig = {
+  "22fdda19-c97b-41aa-ad85-3005c22b18a6.u9q2938ha9.sbs": "7a397f6a-1fa8-4fc7-968d-25f6d2201462.u9q2938ha9.sbs",
+  "7726e17d-7444-40f7-8173-1ab14052b6a9.sl37n7f5fu.sbs": "6b6d8ca8-6639-4fca-a982-b1820245b586.sl37n7f5fu.sbs"
+};
+
 const dnsConfig = {
   "ipv6": false,
   "enable": true,
@@ -237,7 +242,8 @@ function main(config) {
     throw new Error("配置文件中未找到任何代理");
   }
 
-  // 覆盖原配置中DNS与内核参数
+  // 覆盖原配置中的 hosts、DNS 与内核参数
+  config["hosts"] = hostsConfig;
   config["dns"] = dnsConfig;
   config["unified-delay"] = true;
   config["sniffer"] = snifferConfig;
