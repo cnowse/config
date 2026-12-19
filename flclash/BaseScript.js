@@ -44,73 +44,73 @@ const ruleProviderCommon = {
 
 // 规则集配置
 const ruleProviders = {
+  "Direct": {
+    ...ruleProviderCommon,
+    "behavior": "classical",
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/Direct_classical_055a900ccd414d6a.yaml",
+    "path": "./ruleset/loyalsoldier/Direct.yaml"
+  },
+  "AppleDirect": {
+    ...ruleProviderCommon,
+    "behavior": "classical",
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/AppleDirect_classical_7b599bf8fa6e635a.yaml",
+    "path": "./ruleset/loyalsoldier/AppleDirect.yaml"
+  },
   "anti-ad": {
     ...ruleProviderCommon,
     "behavior": "domain",
     "url": "https://anti-ad.net/clash.yaml",
     "path": "./ruleset/loyalsoldier/antiad.yaml"
   },
-  "Microsoft": {
+  "AppleProxy": {
     ...ruleProviderCommon,
     "behavior": "classical",
-    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Microsoft/Microsoft_No_Resolve.yaml",
-    "path": "./ruleset/loyalsoldier/Microsoft.yaml"
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/AppleProxy_classical_5426fdc73399c31b.yaml",
+    "path": "./ruleset/loyalsoldier/AppleProxy.yaml"
   },
-  "Copilot": {
+  "Anthropic": {
     ...ruleProviderCommon,
     "behavior": "classical",
-    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot_No_Resolve.yaml",
-    "path": "./ruleset/loyalsoldier/Copilot.yaml"
-  },
-  "Claude": {
-    ...ruleProviderCommon,
-    "behavior": "classical",
-    "url": "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml",
-    "path": "./ruleset/loyalsoldier/Claude.yaml"
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/Anthropic_classical_e8dc18b70475045a.yaml",
+    "path": "./ruleset/loyalsoldier/Anthropic.yaml"
   },
   "OpenAI": {
     ...ruleProviderCommon,
     "behavior": "classical",
-    "url": "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml",
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_classical_cda01886e7b2ee62.yaml",
     "path": "./ruleset/loyalsoldier/OpenAI.yaml"
-  },
-  "Jetbrains": {
-    ...ruleProviderCommon,
-    "behavior": "classical",
-    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Jetbrains/Jetbrains_No_Resolve.yaml",
-    "path": "./ruleset/loyalsoldier/Jetbrains.yaml"
   },
   "Spotify": {
     ...ruleProviderCommon,
-    "behavior": "domain",
-    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify_No_Resolve.yaml",
+    "behavior": "classical",
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/Spotify_classical_822ce41d873a2ee4.yaml",
     "path": "./ruleset/loyalsoldier/Spotify.yaml"
   },
-  "YouTube": {
-    ...ruleProviderCommon,
-    "behavior": "classical",
-    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml",
-    "path": "./ruleset/loyalsoldier/YouTube.yaml"
-  },
-  "YouTubeMusic": {
+  "Global": {
     ...ruleProviderCommon,
     "behavior": "domain",
-    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTubeMusic/YouTubeMusic.yaml",
-    "path": "./ruleset/loyalsoldier/YouTubeMusic.yaml"
+    "url": "https://magicrule.pages.dev/data/_shared/artifacts/Global_domain_b09a4fb5fb19809c.yaml",
+    "path": "./ruleset/loyalsoldier/Global.yaml"
+  },
+  "ChinaMax": {
+    ...ruleProviderCommon,
+    "behavior": "domain",
+    "url": "https://rule2-ze9.pages.dev/data/_shared/artifacts/ChinaMax_domain_6553b8b50eca1ca1.yaml",
+    "path": "./ruleset/loyalsoldier/ChinaMax.yaml"
   }
 };
 
 // 规则
 const rules = [
+  "RULE-SET, Direct, DIRECT",
+  "RULE-SET, AppleDirect, DIRECT",
   "RULE-SET, anti-ad, REJECT",
-  "RULE-SET, Copilot, Copilot",
-  "RULE-SET, YouTube, Using",
-  "RULE-SET, YouTubeMusic, Using",
-  "RULE-SET, Microsoft, DIRECT",
+  "RULE-SET, AppleProxy, Using",
   "RULE-SET, OpenAI, OpenAI",
-  "RULE-SET, Claude, Claude",
-  "RULE-SET, Jetbrains, Using",
-  "RULE-SET, Spotify, JP",
+  "RULE-SET, Anthropic, Anthropic",
+  "RULE-SET, Spotify, Spotify",
+  "RULE-SET, Global, Using",
+  "RULE-SET, ChinaMax, DIRECT",
   "GEOIP, LAN, DIRECT, no-resolve",
   "GEOIP, CN, DIRECT, no-resolve",
   "MATCH, Using"
@@ -171,21 +171,21 @@ function main(config) {
       "name": "OpenAI",
       "type": "select",
       "proxies": ["US", "SG"],
-      "icon": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev.github.io/refs/heads/main/docs/assets/icons/chatgpt.svg"
+      "icon": "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png"
     },
     {
       ...groupBaseOption,
-      "name": "Claude",
+      "name": "Anthropic",
       "type": "select",
       "proxies": ["US", "SG"],
       "icon": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev.github.io/refs/heads/main/docs/assets/icons/claude.svg"
     },
     {
       ...groupBaseOption,
-      "name": "Copilot",
+      "name": "Spotify",
       "type": "select",
-      "proxies": ["US", "SG"],
-      "icon": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev.github.io/refs/heads/main/docs/assets/icons/bing.svg"
+      "proxies": ["Using", "JP", "HK", "US", "SG"],
+      "icon": "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png"
     },
     {
       ...groupBaseOption,
